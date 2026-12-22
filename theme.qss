@@ -1,0 +1,101 @@
+QWidget {font-size:@size;color:@ink}
+QMainWindow, QDialog, #canvas {background:@bg}
+QDialog {background:@panel}
+QLabel {background:transparent}
+QLabel#heading {font-size:20px;font-weight:700;color:@ink}
+QLabel#meta,#status QLabel,#status {color:@muted;font-size:12px}
+#side,#dock,#nav {background:@panel}
+#side {border-right:1px solid @line}
+#dock {border-top:1px solid @hover}
+#status {background:@bg}
+QLabel#brand {font-size:18px;font-weight:750;letter-spacing:-0.6px}
+QLabel#kicker {color:@muted;font-size:10px;font-weight:700;letter-spacing:1.4px}
+QLabel#clock {font-family:"Geist Mono";color:@muted;font-size:12px}
+QLabel#track {color:@ink;font-weight:650;font-size:14px}
+QMenuBar {background:@bg;padding:2px 6px;border-bottom:1px solid @line;color:@muted;font-size:12px}
+QMenu {background:@field;border:1px solid @line;padding:5px}
+QMenu::item {padding:7px 28px 7px 10px;border-radius:5px}
+QMenuBar::item {padding:5px 9px;border-radius:5px}
+QMenuBar::item:selected,QMenu::item:selected {background:@hover;color:@ink}
+QMenu::separator {height:1px;background:@line;margin:5px}
+QPushButton,QToolButton {background:@button;border:@border solid @line;border-radius:@radius;padding:@density 10px;font-weight:550;icon-size:@iconSize}
+QPushButton:hover,QToolButton:hover {background:@hover;border-color:@bright}
+QPushButton:focus,QToolButton:focus {border-color:@accent}
+QPushButton:checked,QToolButton:checked {background:@selected;color:@accent;border-color:@accent}
+QPushButton#primary,QPushButton#go {background:@accent;color:@onAccent;border-color:@accent;font-weight:650}
+QPushButton#primary:hover,QPushButton#go:hover {background:@bright}
+QPushButton#go {border-radius:19px;padding:0}
+QPushButton:pressed,QPushButton#primary:pressed,QPushButton#go:pressed {background:@selected}
+QPushButton:disabled {background:@field;color:#747988;border-color:@line}
+#side QPushButton,#transport QPushButton,#bank QPushButton {border-color:transparent;background:transparent;padding:6px;color:@ink}
+#side QPushButton {text-align:left;padding:8px 6px}
+#side QPushButton:hover,#transport QPushButton:hover,#bank QPushButton:hover {background:@hover}
+#side QPushButton:focus,#transport QPushButton:focus,#bank QPushButton:focus {border-color:#468f83}
+#transport QPushButton:checked {background:@selected}
+#transport QPushButton#go {background:@accent;border-radius:19px;padding:0}
+#transport QPushButton#go:hover {background:@bright}
+#transport QPushButton:pressed,#transport QPushButton#go:pressed {background:@selected}
+QTreeView,QListView,QTableView,QLineEdit,QComboBox,QAbstractSpinBox,QPlainTextEdit,QTextEdit {background:@field;border:@border solid @line;border-radius:@radius;padding:6px;selection-background-color:@selected;selection-color:@ink;alternate-background-color:@panel}
+QLineEdit,QComboBox {padding:8px 10px}
+QLineEdit:focus,QComboBox:focus,QAbstractSpinBox:focus,QPlainTextEdit:focus,QTextEdit:focus {border-color:@accent}
+QComboBox::drop-down {width:26px;border:none}
+QComboBox::down-arrow {image:url("@icons/down.svg");width:15px;height:15px}
+QComboBox QAbstractItemView {padding:4px;background:@field;outline:0}
+QComboBox QAbstractItemView::item {min-height:26px}
+QTreeView::item,QListView::item {padding:6px 4px}
+QTreeView::item:hover,QListView::item:hover {background:@button}
+QTreeView::item:selected,QListView::item:selected {background:@selected;color:@accent}
+QTreeView#library {padding:0;background:@bg;border:none;outline:0}
+QTreeView#library::item {padding:5px 3px}
+QTreeView#library::item:selected {color:@ink}
+QTreeView#library::item:selected:first {border-left:3px solid @accent}
+QTreeView#library::item:selected:middle {color:@ink}
+QTreeView#folders,QListView#nav {border:0;padding:0;outline:0}
+QTreeView#folders {background:@panel}
+QTreeView#folders::item,QListView#nav::item {padding:9px 5px;border-radius:@radius;font-weight:550}
+QTreeView#folders::item:selected,QListView#nav::item:selected {background:@selected;color:@accent}
+QHeaderView,QHeaderView::section {background:@bg}
+QHeaderView::section {font-weight:550;color:@muted;font-size:12px;padding:8px 2px;border:none;border-bottom:1px solid @line}
+QHeaderView::section:hover {color:@ink}
+QScrollArea {border:0;background:transparent}
+QScrollBar:vertical,QScrollBar:horizontal {border:0;background:transparent;width:10px;height:10px}
+QScrollBar::handle {background:@hover;border-radius:4px;min-height:24px;min-width:24px}
+QScrollBar::handle:hover {background:@muted}
+QScrollBar::add-line,QScrollBar::sub-line,QScrollBar::add-page,QScrollBar::sub-page {background:none;width:0;height:0}
+QCheckBox {spacing:9px;padding:3px 0}
+QCheckBox::indicator {width:15px;height:15px;border:1px solid @muted;background:@field;border-radius:5px}
+QCheckBox::indicator:hover {border-color:@accent}
+QCheckBox::indicator:checked {background:@accent;image:url("@icons/check.svg");border-color:@accent}
+QProgressBar {background:@hover;border:0;border-radius:3px;text-align:center}
+QProgressBar::chunk {background:@accent;border-radius:3px}
+QSlider::groove:horizontal {background:@hover;height:4px;border-radius:2px}
+QSlider::sub-page:horizontal {background:@accent;border-radius:2px}
+QSlider::handle:horizontal {width:12px;margin:-4px 0;background:@bright;border-radius:6px}
+QSlider::handle:horizontal:hover {background:white}
+QToolTip {color:@ink;background:@button;border:1px solid @line;padding:5px}
+QSpinBox#level {background:transparent;color:@ink;padding:3px;border-color:transparent;font-size:12px}
+QSpinBox#level:hover,QSpinBox#level:focus {border-color:@line}
+QPushButton#record {background:#522737;border-color:#91475b;color:#ffbdd0}
+QPushButton#record:hover {background:#713245}
+QTabWidget::pane {border:1px solid @line;border-radius:6px;padding:4px}
+QTabBar::tab {background:@field;padding:7px 16px;color:@muted}
+QTabBar::tab:selected {background:@selected;color:@accent;border-bottom:2px solid @accent}
+QTabBar::tab:hover {background:@hover}
+QAbstractSpinBox::up-button,QAbstractSpinBox::down-button {width:17px;border:none;background:transparent}
+QAbstractSpinBox::up-arrow {image:url("@icons/up.svg");width:12px;height:12px}
+QAbstractSpinBox::down-arrow {image:url("@icons/down.svg");width:12px;height:12px}
+QAbstractSpinBox::up-button:hover,QAbstractSpinBox::down-button:hover {background:@hover}
+QLabel#count {padding:2px 7px;border-radius:@radius;background:@button;font-size:11px;color:@muted;font-weight:600}
+QListView#nav {padding:6px;background:@bg;border-radius:10px}
+QTreeWidget#folders {border:0;background:@panel;padding:0}
+QTreeWidget#folders::item {padding:9px 5px;border-radius:@radius}
+QTreeWidget#folders::item:selected {color:@accent;background:@selected}
+QDialog QLabel#heading {padding-bottom:10px;border-bottom:1px solid @line}
+QPushButton#disclosure {text-align:left;padding:9px 12px;font-weight:650}
+QPushButton#disclosure:checked {border-left:3px solid @accent}
+QWidget#catalog QListView::item,QWidget#catalog QTreeView::item {padding:@online 5px}
+QRadioButton {spacing:9px}
+QRadioButton::indicator {width:14px;height:14px;border:1px solid @muted;background:@field;border-radius:8px}
+QRadioButton::indicator:checked {border:4px solid @accent;width:8px;height:8px}
+QGroupBox {padding-top:12px;margin-top:8px;border:1px solid @line;border-radius:@radius}
+QGroupBox::title {subcontrol-origin:margin;left:8px;padding:0 6px}

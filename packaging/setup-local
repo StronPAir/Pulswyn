@@ -1,0 +1,5 @@
+#!/bin/bash
+set -eu
+mkdir -p "$HOME/.local/bin" "$HOME/.local/share/soundpad-native"
+cp -a --update=none /usr/lib/pulswyn/share/soundpad-native/. "$HOME/.local/share/soundpad-native/"
+ln -s /usr/lib/pulswyn/bin/soundpad-native "$HOME/.local/bin/pulswyn"

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+<id>io.github.pulswyn.Pulswyn</id>
+<metadata_license>CC0-1.0</metadata_license>
+<name>Pulswyn</name>
+<summary>Play sound pads through PipeWire</summary>
+<description><p>Organize sound effects, trim recordings and trigger clips with keyboard shortcuts. Send audio to speakers, microphone capture streams or both.</p></description>
+<launchable type="desktop-id">soundpad-native.desktop</launchable>
+<provides><binary>soundpad-native</binary></provides>
+<categories><category>AudioVideo</category><category>Audio</category></categories>
+</component>

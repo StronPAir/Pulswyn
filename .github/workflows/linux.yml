@@ -1,0 +1,26 @@
+name: Linux
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  qt:
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    steps:
+      - run: pacman -Syu --noconfirm --needed git cmake ninja qt6-base qt6-svg qt6-wayland qt6-multimedia-ffmpeg pipewire libpulse libxkbcommon ffmpeg python-numpy librsvg ttf-dejavu
+      - uses: actions/checkout@v4
+      - run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build -j1
+          mkdir -p ~/.local/share/soundpad-native
+          cp -r sounds ~/.local/share/soundpad-native/
+          export XDG_RUNTIME_DIR=$(mktemp -d)
+          bash tests/check.sh
+          bash tests/visual.sh
+          python tests/remote.py
+          bash tests/catalog.sh
+          bash tests/transfers.sh
+          bash tests/install.sh
+          python tests/library.py
+          c++ -fPIC -std=c++20 tests/providers.cpp $(pkg-config --cflags --libs Qt6Network) -o build/providers-test
+          build/providers-test

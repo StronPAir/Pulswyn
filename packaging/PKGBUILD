@@ -1,0 +1,26 @@
+# Local per-user build scaffold. Run makepkg from packaging/.
+pkgname=pulswyn-local
+pkgver=1.4
+pkgrel=1
+pkgdesc='Native PipeWire soundboard (user installation kit)'
+arch=('x86_64')
+license=('LicenseRef-Unspecified')
+depends=(qt6-base qt6-svg qt6-multimedia-ffmpeg qt6-wayland pipewire libpulse libxkbcommon ffmpeg desktop-file-utils espeak-ng)
+makedepends=(cmake ninja )
+build() {
+  cd "$srcdir"
+  cp -r "$startdir"/../{CMakeLists.txt,*.cpp,*.h,*.inc,icons,brand,theme.qss,soundpad-native.svg,online,translations,sounds,GUIDE.md,NOTICES.md,packaging/*.xml} .
+  mkdir -p packaging
+  mv *.xml packaging/
+  cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+  cmake --build build -j1
+}
+package() {
+  cd "$srcdir"
+  local kit="$pkgdir/usr/lib/pulswyn"
+  install -Dm755 build/soundpad-native "$kit/bin/soundpad-native"
+  mkdir -p "$kit/share/soundpad-native"
+  cp -r icons theme.qss soundpad-native.svg brand/pulswyn-tray.svg GUIDE.md NOTICES.md "$kit/share/soundpad-native/"
+  install -Dm644 -t "$kit/share/soundpad-native/sounds" sounds/{Bloom,Impact,Ricochet,Bubbles,Stumble,Lift}.mp3
+  install -Dm755 "$startdir/setup-local" "$pkgdir/usr/bin/pulswyn-setup"
+}
